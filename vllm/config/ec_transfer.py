@@ -112,7 +112,9 @@ class ECTransferConfig:
                 "ec_cpu_bytes must be specified in ec_connector_extra_config"
             )
 
-        if isinstance(cpu_bytes, float) and not cpu_bytes.is_integer():
+        if isinstance(cpu_bytes, bool) or (
+            isinstance(cpu_bytes, float) and not cpu_bytes.is_integer()
+        ):
             raise ValueError(
                 "ec_cpu_bytes must be specified as an integer byte count in "
                 "ec_connector_extra_config"

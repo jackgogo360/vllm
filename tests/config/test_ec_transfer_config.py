@@ -36,6 +36,8 @@ def _ec_config(
         ({"ec_cpu_bytes": None}, "integer byte count"),
         ({"ec_cpu_bytes": "64.5"}, "integer byte count"),
         ({"ec_cpu_bytes": 64.5}, "integer byte count"),
+        ({"ec_cpu_bytes": True}, "integer byte count"),
+        ({"ec_cpu_bytes": False}, "integer byte count"),
         ({"ec_cpu_bytes": 0}, "must be positive"),
         ({"ec_cpu_bytes": -64}, "must be positive"),
         # Width 8 x fp16 = one 16-byte block, so 15 bytes cannot hold one.

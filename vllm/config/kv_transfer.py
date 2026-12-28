@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 
 import enum
+import math
 import uuid
 from dataclasses import field
 from typing import Any, Literal, get_args
@@ -41,9 +42,14 @@ def hisparse_host_pool_gib(
     host_pool_gib = entries[0].get("host_pool_gib")
     if host_pool_gib is None:
         raise ValueError("HiSparseConnector requires host_pool_gib")
-    host_pool_gib = float(host_pool_gib)
-    if host_pool_gib <= 0:
-        raise ValueError("HiSparseConnector host_pool_gib must be positive")
+    if isinstance(host_pool_gib, bool):
+        raise ValueError("HiSparseConnector host_pool_gib must be a number")
+    try:
+        host_pool_gib = float(host_pool_gib)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("HiSparseConnector host_pool_gib must be a number") from exc
+    if not math.isfinite(host_pool_gib) or host_pool_gib <= 0:
+        raise ValueError("HiSparseConnector host_pool_gib must be positive and finite")
     return host_pool_gib
 
 

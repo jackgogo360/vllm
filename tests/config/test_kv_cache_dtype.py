@@ -163,6 +163,8 @@ def test_kv_cache_dtype_per_layer_validation():
             kv_cache_dtype_per_layer={"fp8_ds_mla": "1"},
             kv_cache_dtype_skip_layers=["1"],
         )
+    with pytest.raises(ValueError, match="Invalid ID range"):
+        CacheConfig(kv_cache_dtype_per_layer={"fp8_ds_mla": "5-2"})
 
 
 def test_backend_sentinel_properties():

@@ -369,3 +369,12 @@ def test_omp_envs_keep_user_kmp_settings(monkeypatch):
         assert os.environ["OMP_NUM_THREADS"] == "4"
     assert os.environ["KMP_BLOCKTIME"] == "0"
     assert os.environ["KMP_TPAUSE"] == "1"
+
+
+def test_parse_id_list():
+    assert cru.parse_id_list("") == []
+    assert cru.parse_id_list("0-2,4,2,7-8") == [0, 1, 2, 4, 7, 8]
+    with pytest.raises(ValueError, match="Invalid ID range"):
+        cru.parse_id_list("5-2")
+    with pytest.raises(ValueError, match="Invalid ID range"):
+        cru.parse_id_list("0-1,9-3")

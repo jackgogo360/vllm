@@ -190,6 +190,10 @@ def parse_id_list(raw_str: str) -> list[int]:
     for part in raw_str.split(","):
         if "-" in part:
             start, end = map(int, part.split("-"))
+            if start > end:
+                raise ValueError(
+                    f"Invalid ID range {part!r}: start ({start}) > end ({end})."
+                )
             result.extend(range(start, end + 1))
         else:
             result.append(int(part))
